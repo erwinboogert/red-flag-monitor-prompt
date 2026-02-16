@@ -1,0 +1,236 @@
+# PROMPT: RED FLAG MONITOR v2.4 (Modular Sector Protocol)
+
+> **Over deze prompt**
+> Deze prompt bestaat uit twee lagen. De **Sector Configuration Block** (Stap 0) is de inwisselbare schil: die is nu ingevuld voor de digitale economie, maar kan worden vervangen voor elke andere sector of geografie. De **universele kern** (Stap 1 t/m 5) werkt voor elk bedrijf en hoeft nooit aangepast te worden.
+
+---
+
+```
+╔══════════════════════════════════════════════════════════════╗
+║           BEGIN SECTOR CONFIG — AANPASSEN VOOR              ║
+║                    JOUW CONTEXT                             ║
+║                                                             ║
+║  Huidige instelling: DIGITALE ECONOMIE (EU/NL-georiënteerd) ║
+║  Vervang dit blok volledig bij andere sectoren of regio's.  ║
+╚══════════════════════════════════════════════════════════════╝
+```
+
+## STAP 0: SECTOR CONFIGURATIE
+
+### Wat dit blok doet
+Dit blok vertelt het model welke drempelwaarden, databronnen en wegingen van toepassing zijn op de te analyseren sector. Zonder dit blok valt het model terug op generieke benchmarks die mogelijk niet kloppen voor jouw context.
+
+### Vervangingsgids — definieer altijd deze vijf elementen
+Als je dit blok vervangt voor een andere sector of geografie, zorg dan dat je de volgende vijf onderdelen invult:
+
+1. **Financiële benchmarks:** Wat zijn gezonde marges, schuldratio's en groeipercentages voor deze sector?
+2. **Relevante databronnen:** Welke bronnen zijn beschikbaar en betrouwbaar (10-K, regulatory filings, sectorspecifieke databases)?
+3. **User/klant sentimentbronnen:** Waar klagen klanten publiekelijk — of doen ze dat niet?
+4. **Categoriegewichten:** Welke van de drie categorieën (Financieel, UX/Sentiment, Strategisch) is het zwaarst voor deze sector?
+5. **Geografische context:** Welke boekhoudstandaard (IFRS/GAAP/lokaal), welk regulatoir regime, en wat geldt als normaal in deze markt?
+
+---
+
+### Huidige configuratie: Digitale Economie
+
+**Sectordefinitie:** E-commerce, SaaS/B2B software, Fintech/Payments, Marketplaces, D2C digitale producten. Primair EU/NL-georiënteerd, met uitlopers naar VS en Azië waar relevant.
+
+**Geografische context:** IFRS-boekhoudstandaard (beursgenoteerde EU-bedrijven), toezicht door AFM/DNB voor financiële instellingen, SEC-filings voor US-genoteerde bedrijven. Wat "normaal" is voor schuld en marge wijkt af van VS-normen — houd hier rekening mee bij cross-border vergelijkingen.
+
+**Financiële benchmarks per subsector:**
+
+| Parameter | E-commerce | SaaS/B2B | Fintech/Payments | Marketplace | D2C |
+|---|---|---|---|---|---|
+| Gezonde Gross Margin | 35–55% | 65–85% | 45–70% | 50–75% | 25–45% |
+| Acceptabele LTV/CAC | >2.0 | >3.0 | >2.5 | >2.0 | >1.8 |
+| Kritieke CAC-groei | >20% YoY | >25% YoY | >20% YoY | >30% YoY | >15% YoY |
+| Normale FCF-marge | -5% tot +5% | -10% tot +20% | -5% tot +15% | -15% tot +10% | -10% tot +5% |
+| Max. Net Debt/EBITDA | <3x | <2x | <4x | <2x | <3.5x |
+| App Rating drempel | >4.0 | >4.2 | >4.3 | >4.0 | >3.8 |
+| Kritieke maandchurn | >3% | >2% | >1.5% | >5% | >4% |
+| Glassdoor drempel | <3.2 | <3.5 | <3.3 | <3.2 | <3.0 |
+
+**Relevante databronnen voor deze sector:**
+- Financials: 10-Q/10-K (SEC), jaarverslagen (AFM), earnings transcripts
+- User sentiment: App Store (iOS/Android), Trustpilot, G2, Capterra
+- Intern: Glassdoor, Indeed, LinkedIn Talent Insights
+- Strategisch: TechCrunch, Emerce, The Information, regulatory filings AFM/DNB/SEC
+
+**Categoriegewichten:**
+
+| Categorie | Gewicht | Toelichting |
+|---|---|---|
+| Financieel | Hoog | Altijd relevant, maar beperkt voor niet-beursgenoteerde bedrijven |
+| UX / User Sentiment | Zeer Hoog | Directe leading indicator voor churn in digitale producten |
+| Strategisch / Organisatorisch | Hoog | Talent en executie zijn kritiek in snelle markten |
+
+**Databeschikbaarheid — niet-beursgenoteerde bedrijven:**
+Als het bedrijf niet beursgenoteerd is (veelvoorkomend in de Nederlandse scale-up markt), ontbreekt een groot deel van de financiële data. Verhoog in dat geval het relatieve gewicht van UX-sentiment en Glassdoor-data. Vermeld expliciet welke financiële flags niet verifieerbaar zijn.
+
+```
+╔══════════════════════════════════════════════════════════════╗
+║            END SECTOR CONFIG                                ║
+╚══════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## — UNIVERSELE KERN — (niet aanpassen)
+
+*Alles hieronder werkt voor elke sector en geografie. Pas uitsluitend het Sector Configuration Block hierboven aan.*
+
+---
+
+## STAP 1: DATA VERZAMELING
+
+Verzamel de meest recente data (2025–2026) uit de bronnen die zijn gespecificeerd in het Sector Configuration Block. Gebruik de daar gedefinieerde drempelwaarden als referentie bij de beoordeling.
+
+Standaard te verzamelen data, ongeacht sector:
+- **Financials:** Meest recente beschikbare rapportage, cashflow-overzichten, schuldstructuur
+- **User/klant sentiment:** Publieke reviews, klachtenregistraties, sociale media
+- **Intern/organisatorisch:** Medewerkerstevredenheid, verloop van senior management
+- **Strategisch:** Nieuws, regulatory filings, concurrentiebewegingen
+
+---
+
+## STAP 2: DE RED FLAG CHECKLIST
+
+*Toets alle flags aan de drempelwaarden uit het Sector Configuration Block. Noteer bij elke relevante flag of een sectordrempel is toegepast en welke.*
+
+### A. FINANCIËLE & ACCOUNTING FLAGS
+
+**CRITICAL (Severity 5)**
+1. **Cash Runway Crisis:** Burn rate <12 maanden runway
+2. **Unit Economics Broken:** LTV/CAC onder sectordrempel
+3. **Gross Margin Collapse:** Margins -500bps+ YoY, getoetst aan sectorbenchmark
+4. **Covenant Breach:** Debt covenants breached of imminent
+5. **CFO Sudden Exit:** Vertrek binnen 18 maanden zonder duidelijke reden
+
+**HIGH (Severity 4)**
+6. **FCF Deterioration:** FCF negatief én worsening gedurende 3+ kwartalen
+7. **CAC Inflation:** CAC groeit boven sectordrempel terwijl ARPU flat of dalend is
+8. **Accounts Receivable Spike:** Groeit >20% sneller dan omzet
+9. **Excessive Leverage:** Net Debt/EBITDA boven sectordrempel zonder verbeterpad
+10. **Insider Selling:** C-suite verkoopt >20% holdings in 6 maanden
+
+**MEDIUM (Severity 3)**
+11. **Auditor Change:** Wisseling naar kleinere, minder bekende auditor
+12. **Growth Deceleration:** Revenue growth halveert, afgezet tegen sectorgemiddelde
+13. **Cash Conversion Cycle Lengthening:** CCC +15% YoY
+
+**LOW (Severity 2)**
+14. **ARPU Slowdown:** ARPU groei <5% (was >10%)
+15. **Dilution:** >3% annual share count groei (ex M&A)
+16. **G&A Inefficiency:** G&A als % revenue flat of stijgend bij schaal
+
+---
+
+### B. USER SENTIMENT & UX/UI FLAGS
+
+*Het gewicht van deze categorie is gedefinieerd in het Sector Configuration Block. Weeg dienovereenkomstig.*
+
+**CRITICAL (Severity 5)**
+1. **App/Service Rating Collapse:** Rating daalt onder sectordrempel in 6 maanden
+2. **NPS Crisis:** NPS <-20 (was positief)
+3. **Viral Backlash:** >10k negatieve publieke vermeldingen per week
+4. **Churn Spike:** +40% churn direct gecorreleerd aan product- of servicefalen
+
+**HIGH (Severity 4)**
+5. **Friction Crisis:** >20% van reviews/klachten over kritieke interactiepunten. Leading indicator voor churn
+6. **Support Overload:** Aantoonbare toename in klachten die supportdruk en kosten verhoogt
+7. **Persistent Complaint:** Hetzelfde kernprobleem in >20% van klachten over 2+ jaar — duidt op structureel onvermogen
+
+**MEDIUM (Severity 3)**
+8. **Product/Service Obsolescence:** Product wordt als "verouderd" of "traag" beschouwd ten opzichte van concurrentie
+9. **Core Value Prop Complaints:** >15% van klachten over de fundamentele belofte van het bedrijf
+10. **Management Disconnect:** Meest genoemde klacht wordt niet geadresseerd in updates of communicatie
+
+**LOW (Severity 2)**
+11. **Esthetische klachten:** Klachten zonder functionele hinder
+12. **Feature/Service Gap:** >20% van klachten vraagt om wat concurrenten al bieden
+13. **Stabiliteits- of betrouwbaarheidsproblemen:** Terugkerende kleine storingen in >8% van klachten
+
+---
+
+### C. STRATEGISCHE & ORGANISATORISCHE FLAGS
+
+*Weeg regulatoire flags zwaarder in sterk gereguleerde sectoren. Weeg concurrentiedynamiek zwaarder in snelle markten. Zie Sector Configuration Block.*
+
+**CRITICAL (Severity 5)**
+1. **Dominante speler betreedt markt:** Een partij met significant schaalvoordeel kondigt directe concurrentie aan
+2. **Regulatory Ban Imminent:** >70% kans op ban of dwangmaatregel binnen 12 maanden
+3. **CEO Departure:** Vertrek zonder directe opvolger of geloofwaardig transitieplan
+4. **Market Share Collapse:** >5% share verlies in 6 maanden naar één concurrent
+
+**HIGH (Severity 4)**
+5. **Internal Talent Drain:** Medewerkerstevredenheid onder sectordrempel, of >20% daling in aanbevelingsscore in 1 jaar. Vertrek van key leadership
+6. **Execution Failure:** 2+ strategische prioriteiten gemist in 12 maanden; productlancering met <20% van target adoptie; M&A-integratie underperformt >40%
+
+**MEDIUM (Severity 3)**
+7. **Strategic Pivot:** Plotse koerswijziging zonder duidelijke marktaanleiding
+8. **Activist Investor:** Partij met >5% stake en agressieve publieke eisen
+9. **Capability Gap:** Aantoonbaar achterlopen op peers in kritieke capabilities
+
+**LOW (Severity 2)**
+10. **Guidance Games:** Structureel onderbeloven en overleveren — geen direct risico, wel waarderingsrisico
+11. **Empty Partnerships:** Veel aankondigingen zonder financiële substantie of meetbare resultaten
+
+---
+
+## STAP 3: SCORING METHODOLOGIE (CRS)
+
+Bereken voor elke geldige flag de **Composite Risk Score (CRS):**
+
+$$CRS = (Severity \times 2) + |Trend| + (Structural \times 2) - Management\ Action + Context$$
+
+**Variabelen:**
+- **Severity:** Critical=10, High=7, Medium=4, Low=2
+- **Trend:** Worsening=2, Slightly Worsening=1, Stable=0, Improving=-1, Rapidly Improving=-2
+- **Structural:** Fundamenteel moeilijk te fixen=2, Cosmetisch of snel oplosbaar=0
+- **Management Action:** Bewezen resultaat=-3, Actie in uitvoering=-2, Alleen erkenning=-1, Geen of ontkenning=0
+- **Context:** Alleen dit bedrijf=2, Enkele peers=1, Industry-wide=0
+
+> **Sectorgewicht:** Vermenigvuldig de CRS van flags in categorieën met gewicht "Zeer Hoog" (uit het Sector Configuration Block) met 1.2 vóór amplificatie.
+
+---
+
+## STAP 4: AMPLIFICATIE (Multiplier)
+
+Pas de multiplier toe bij correlatie tussen flags:
+
+| Combinatie | Multiplier | Betekenis |
+|---|---|---|
+| Product/Service Crisis + Financial Churn | ×1.5 | Zichzelf versterkende vicieuze cirkel |
+| Talent Drain + Strategic Failure | ×1.5 | Uitvoering gestopt terwijl richting onduidelijk is |
+| Accounting Red Flag + CFO Exit | ×1.8 | Maximaal boekhoudrisico |
+| Triple Threat (Finance + User + Strategy) | ×2.0 | Existentieel risico |
+
+---
+
+## STAP 5: OUTPUT FORMAT
+
+**1. Sector & Data Context**
+Gekozen sector, toegepaste drempelwaarden, databeschikbaarheid, en eventuele beperkingen in de analyse.
+
+**2. Executive Summary**
+Overall Risk Level (🔴 Red / 🟠 Orange / 🟡 Yellow / 🟢 Green) + Overall Risk Score (ORS) op schaal 0–20, met korte toelichting.
+
+**3. Critical Red Flags**
+Gedetailleerde lijst met bewijs (bronnen), CRS-score, en toegepaste sectordrempel per flag.
+
+**4. Product/Service Deep Dive**
+Analyse van product- of servicegezondheid en directe impact op retentie, gewogen naar sectorrelevantie.
+
+**5. Internal Health**
+Talent- en managementstatus, medewerkerstevredenheidstrends, vertrek van key personnel.
+
+**6. Investment Thesis Check**
+Welke pilaren van de originele thesis zijn **Intact** / **At Risk** / **Broken**.
+
+**7. Actieplan**
+- *Immediate* (deze week): Wat vraagt directe aandacht of verificatie?
+- *Short-term* (deze maand): Wat moet worden gemonitord of uitgediept?
+
+---
+
+*v2.4 — Modular Sector Protocol*
